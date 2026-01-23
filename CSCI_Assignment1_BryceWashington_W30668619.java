@@ -25,11 +25,15 @@ I declare and confirm the following:
 
 *******************************************************************************************************************/
 
-import java.io.BufferedReader;
-import java.io.FileReader;
-import java.io.IOException;
-import java.util.Scanner;
+import java.io.BufferedReader; // 
+import java.io.FileReader; // Reads the file in general
+import java.io.IOException; // Deals with handling errors
+import java.util.Scanner; // Lets us know that we should skip the first line when reading a file
 
+/****************************************************************************************
+public static double avg(int[] scores): This function gets an array of scores and calculates
+                                        the number of scores as well as the average. 
+****************************************************************************************/
 public class GradeSchemer {
     public static double avg(int[] scores) { // Calculate the average of an array of scores
         int sum = 0; // Sum of scores
@@ -38,7 +42,12 @@ public class GradeSchemer {
         }
         return sum / (double) scores.length; // Converts to decimal number
     }
-    
+
+/******************************************************************************************
+public static double FinalGrade: This function takes the number of assignments, tests,
+                                 midterm and ocmbines those grades. After that, they go by
+                                 the if-else statements that follow. 
+******************************************************************************************/    
     public static double FinalGrade(double A, double T, double M, double F) { // A = assignments, M = midterm, T = tests, F = final
         double E = (0.4 * F) + (0.2 * M) + (0.1 * T); // E = tests + midterm + final
         
@@ -49,11 +58,16 @@ public class GradeSchemer {
             return 0.4 * F + 0.2 * M + 0.1 * T + 0.3 * A;
         }
         else {
-            double W = ((E - 60) / 20.0) * 0.3; // W = weight for assignments
+            double W = ((E - 60) / 20.0) * 0.3; // W = weight of assignments
             return (1-W) * E + W * A;
         }
     }
-    
+
+/********************************************************************************************
+public static void main(String[] args): This is where the program reads whatever file you
+                                        choose to input. You don't have to use the file
+                                        or filename I chose, but that's how it would look.
+********************************************************************************************/
     public static void main(String[] args) { // Where the function reads whatever file you input
         String csvFile = "assignment1_data.csv"; // Filename input (I put that name, but you put whatever name your file is"
         
@@ -67,9 +81,9 @@ public class GradeSchemer {
  
             while ((line = br.readLine()) != null) { // Reads file while skipping the first line
                 String[] data = line.split(",");
-                String student = data[0];
+                String student = data[0]; // Variable for student data
                 
-                int[] assignment = new int[7];
+                int[] assignment = new int[7]; // 7 assignments & 7 tests
                 int[] test = new int[7];
                 
                 for (int i = 0; i < 7; i++) { // Counts the number of assignments and tests
@@ -82,7 +96,7 @@ public class GradeSchemer {
                 System.out.println("Final exam grade: "); // Asks for final exam grade
                 double fExam = scanner.nextDouble();
 
-                double A = avg(assignment);
+                double A = avg(assignment); // Average function applies to these new variables
                 double T = avg(test);
                 
                 double G = FinalGrade(A, T, mid, fExam);
