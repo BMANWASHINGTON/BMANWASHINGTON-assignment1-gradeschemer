@@ -30,7 +30,7 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.util.Scanner;
 
-public class GradeSchemer {
+public class CSCI_Assignment1_BryceWashington_W30668619 {
     public static double avg(int[] scores) { // Calculate the average of an array of scores
         int sum = 0; // Sum of scores
         for (int s : scores) { // Counts the number of scores
